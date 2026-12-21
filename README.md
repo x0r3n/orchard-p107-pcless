@@ -49,6 +49,7 @@ An active jailbreak is required. This is not an untethered cold boot. The initia
 - [Full hardware validation report](docs/hardware-validation.md)
 - [NAND installation record](docs/nand-installation.md)
 - [PC-less boot integration notes](docs/pcless-boot.md)
+- [Reconstructed boot generation and validation](docs/reproduce-p107-boot.md)
 - [Known issues and test scope](docs/known-issues.md)
 - [Launcher source and build instructions](launcher/README.txt)
 - [Recorded GPU diagnostics](logs/gpu-rendering.txt)
@@ -57,6 +58,10 @@ An active jailbreak is required. This is not an untethered cold boot. The initia
 - [Validation checklist](tests/README.md)
 - [Patch contribution status](patches/README.md)
 - [Attribution and licensing review](NOTICE.md)
+
+## Reproduce the boot artifacts (experimental)
+
+The host-only reconstruction is now available in [scripts/build-p107-boot.py](scripts/build-p107-boot.py) and [scripts/validate-p107-boot.py](scripts/validate-p107-boot.py). Python syntax and the synthetic Mach-O self-test passed. The full rebuild with original firmware inputs and comparison against all five historical SHA-256 values remains pending. See the [reproduction guide](docs/reproduce-p107-boot.md). The scripts never install anything on the iPad.
 
 ## Build the launcher
 
