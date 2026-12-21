@@ -1,0 +1,2 @@
+# iPad mini P107 internal BCM4334 HSIC Wi-Fi recovery
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", KERNEL=="*-3", KERNELS=="36400000.usb", ATTR{idVendor}=="0a5c", ATTR{idProduct}=="bd1a", ATTR{authorized}=="0", ATTR{authorized}="1"
