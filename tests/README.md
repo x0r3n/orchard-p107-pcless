@@ -22,3 +22,7 @@ To repeat the fresh probe, rename the user GPU probe cache at `~/.cache/omarchy-
 ## Host-side boot reproduction
 
 On 2026-12-21, the owner ran the reconstructed boot generator and validator at revision `2796f8f` on the original Mac. All five historical SHA-256 checks, the synthetic Mach-O test, and the Unicorn iBEC loader test passed. See the [validation record](../logs/boot-reproduction-validation.md). This is separate from the earlier physical boot test.
+
+## Wi-Fi suspend/resume regression
+
+The owner reproduced BCM4334 authorization loss after s2idle wake, confirmed manual recovery and then reported three successful consecutive suspend/resume cycles with the targeted udev rule. See [diagnostics and workaround](../docs/wifi-suspend-resume.md). These are owner-reported cycle results, not an automated suite or a complete power-management validation.
