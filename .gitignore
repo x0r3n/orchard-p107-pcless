@@ -35,5 +35,6 @@ id_ed25519*
 repro-*/
 *.keys.json
 p107-keys.json
+p107-boot-recipe.json
 keys.json
 build-manifest.json
