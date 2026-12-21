@@ -5,3 +5,7 @@ The exact local boot-generation changes are not available in this repository sna
 ## Local evidence export (2026-12-21)
 
 The owner's uploaded collection recorded the exact [Cascadia revision](local/cascadia-revision.txt) and [Orchard tools revision](local/orchard-tools-revision.txt). Both HEADs matched their pinned baselines; the collector exported zero tracked text diffs from either checkout and no eligible untracked or local work source files. This is consistent with the earlier interactive-only adaptation, but it does not prove that no changes exist elsewhere on the Mac. No original boot patch has been recovered from this archive. See the [collection manifest](../logs/local/MANIFEST.md). Reconstructed patches must be identified as such and separately validated against the tested boot artifacts.
+
+## Reconstructed alternative
+
+The new [host-only builder](../scripts/build-p107-boot.py) applies the P107 board mapping in memory to the pinned upstream Cascadia patcher, then reconstructs the m1n1 autoboot payload and IMG3 containers. This is not a recovered original patch or an upstream-ready port. See the [reproduction guide](../docs/reproduce-p107-boot.md) for the five historical hashes and required validation. Do not label it hardware-tested until the reconstruction is separately validated.
