@@ -52,6 +52,8 @@ An active jailbreak is required. This is not an untethered cold boot. The initia
 - [Known issues and test scope](docs/known-issues.md)
 - [Launcher source and build instructions](launcher/README.txt)
 - [Recorded GPU diagnostics](logs/gpu-rendering.txt)
+- [Collected installation and hardware logs](logs/local/README.md)
+- [Original evidence manifest](logs/local/MANIFEST.md)
 - [Validation checklist](tests/README.md)
 - [Patch contribution status](patches/README.md)
 - [Attribution and licensing review](NOTICE.md)
