@@ -59,9 +59,9 @@ An active jailbreak is required. This is not an untethered cold boot. The initia
 - [Patch contribution status](patches/README.md)
 - [Attribution and licensing review](NOTICE.md)
 
-## Reproduce the boot artifacts (experimental)
+## Reproduce the boot artifacts (verified on the original Mac)
 
-The host-only reconstruction is now available in [scripts/build-p107-boot.py](scripts/build-p107-boot.py) and [scripts/validate-p107-boot.py](scripts/validate-p107-boot.py). Python syntax and the synthetic Mach-O self-test passed. The full rebuild with original firmware inputs and comparison against all five historical SHA-256 values remains pending. See the [reproduction guide](docs/reproduce-p107-boot.md). The scripts never install anything on the iPad.
+The host-only reconstruction is now available in [scripts/build-p107-boot.py](scripts/build-p107-boot.py) and [scripts/validate-p107-boot.py](scripts/validate-p107-boot.py). Python syntax and the synthetic Mach-O self-test passed. On December 21, 2026, the owner rebuilt from the original local inputs: all five historical SHA-256 hashes matched, and the Unicorn iBEC loader validation passed. See the [validation record](logs/boot-reproduction-validation.md). The optional decryption path and a fresh-machine setup remain untested; no new physical boot was performed. See the [reproduction guide](docs/reproduce-p107-boot.md). The scripts never install anything on the iPad.
 
 ## Build the launcher
 
