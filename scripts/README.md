@@ -5,6 +5,7 @@
 Follow [INSTALL.md](../INSTALL.md) in order. New helpers (not yet run end-to-end on hardware):
 
 - [setup-macos.sh](setup-macos.sh): default read-only host tool check; explicit --prepare creates pinned source checkouts and a local venv, --fetch-ipsw downloads and verifies the historical IPSW. No global installation or device access.
+- [fetch-p107-m1n1.py](fetch-p107-m1n1.py): historical release asset acquisition with source-key, release checksum and exact size verification; real download still untested, golden output validation mandatory.
 - [prepare-p107-keys.py](prepare-p107-keys.py): extract matching IMG3 IV/key pairs from a local schema-1 P107 Orchard recipe into a new private file outside this repo; optional real-firmware decryption remains untested.
 - [deploy-p107-boot.sh](deploy-p107-boot.sh): --check OUT KLOADER is a local six-hash gate. --apply requires the verified local USB SSH session, confirms exact iOS identity/partition-node presence, refuses existing files, requires explicit confirmation, stages and reads back files. No partition writes, automatic boot or rollback.
 - [verify-device.sh](verify-device.sh): run with sudo on the installed Linux device; checks core layout, prints other observations for manual review (may activate the normal /boot automount).
