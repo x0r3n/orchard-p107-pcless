@@ -1,0 +1,11 @@
+[   11.548877] apple-sftl apple-sftl.0.auto: LwVM write fence: 618 Linux-owned chunks and the header pages are writable
+[   11.548931] apple-sftl apple-sftl.0.auto: checkpoints and reclaim by the layout's own FTL policy
+[   11.551147] p: LwVM partition 1 is not contiguous, skipped
+[   11.551171]  applesftl0: LwVM: p2 p3 p4
+[   11.551619] apple-sftl apple-sftl.0.auto: applesftl0: read-write, 3906250 logical pages, sequence 245611258 (checkpoint 245593490)
+[   11.551727] apple-sftl apple-sftl.0.auto: applesftl0: free blocks: 4 clean, 232 dirty-free (0 with a blank head, blank reuse on), 0 dirty without a summary; reclaim on, checkpoints on, discard on
+[   11.839898]  applesftl0lwvm: LwVM: applesftl0lwvm1
+[   11.840135] apple-sftl apple-sftl.0.auto: applesftl0lwvm: 1 scattered LwVM partitions, read-write through the write fence
+[   18.391387] EXT4-fs (applesftl0p3): mounted filesystem [UUID] r/w with ordered data mode. Quota mode: disabled.
+[   19.803800] systemd[1]: systemd 262.2-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+[   23.895889] EXT4-fs (applesftl0p3): re-mounted [UUID] r/w. Quota mode: disabled.
