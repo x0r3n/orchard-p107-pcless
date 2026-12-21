@@ -38,8 +38,10 @@ preflight() {
     remote 'set -e
     [ "$(sysctl -n hw.machine)" = iPad2,7 ]
     [ "$(sysctl -n kern.osversion)" = 13G37 ]
-    [ -b /dev/disk0s1s3 ] && [ -b /dev/disk0s1s4 ]
-    [ -w / ] && [ -w /private/var/root ]
+    [ -b /dev/disk0s1s3 ]
+    [ -b /dev/disk0s1s4 ]
+    [ -w / ]
+    [ -w /private/var/root ]
     for p in /private/var/root/orchard-pcless /devicetree /ramdisk /kernelcache; do
         if [ -e "$p" ] || [ -L "$p" ]; then echo "Refusing existing $p" >&2; exit 1; fi
     done
@@ -70,7 +72,10 @@ stage="$1"
 boot=/private/var/root/orchard-pcless
 [ "$(sysctl -n hw.machine)" = iPad2,7 ]
 [ "$(sysctl -n kern.osversion)" = 13G37 ]
-[ -b /dev/disk0s1s3 ] && [ -b /dev/disk0s1s4 ]
+[ -b /dev/disk0s1s3 ]
+[ -b /dev/disk0s1s4 ]
+[ -w / ]
+[ -w /private/var/root ]
 for p in "$boot" /devicetree /ramdisk /kernelcache; do
     if [ -e "$p" ] || [ -L "$p" ]; then exit 1; fi
 done
