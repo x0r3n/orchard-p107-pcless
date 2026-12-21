@@ -1,0 +1,3 @@
+Base: aa1c3e87a9154838ce8e680f529e44d1c6f6c558
+HEAD: aa1c3e87a9154838ce8e680f529e44d1c6f6c558
+Diff includes tracked working-tree and committed changes relative to base.
