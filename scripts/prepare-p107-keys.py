@@ -14,6 +14,8 @@ MEMBERS = {
 }
 
 def extract(recipe):
+    if recipe.get("schema") != 1 or recipe.get("device") != "iPad2,7":
+        raise ValueError("Not an Orchard schema-1 iPad2,7 recipe")
     candidates = [f for f in recipe["firmware"]
                   if f["ipsw"]["build"] == "12H321"
                   and f["ipsw"]["version"] == "8.4.1"
@@ -26,6 +28,8 @@ def extract(recipe):
         if f["inputs"][name]["ipsw"]["zip"] != member:
             raise ValueError("Unexpected IPSW member: " + name)
         k = f["keys"][member]
+        if k.get("kind") != "img3":
+            raise ValueError("Not an IMG3 key: " + name)
         iv, key = k["iv"], k["key"]
         if not re.fullmatch(r"[0-9a-fA-F]{32}", iv) or not re.fullmatch(r"(?:[0-9a-fA-F]{32}|[0-9a-fA-F]{48}|[0-9a-fA-F]{64})", key):
             raise ValueError("Unexpected key format: " + name)
@@ -37,6 +41,8 @@ def main():
     p.add_argument("recipe", type=Path)
     p.add_argument("out", type=Path, help="New local file outside repository")
     a = p.parse_args()
+    if a.out.resolve().is_relative_to(Path(__file__).resolve().parents[1]):
+        raise SystemExit("Keep key JSON outside the repository")
     result = extract(json.loads(a.recipe.read_text()))
     fd = os.open(a.out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "w") as out:
