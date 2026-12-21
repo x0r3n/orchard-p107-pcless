@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (where applicable) 2026 x0r3n
 set -eu
 cd "$(dirname "$0")"
 HERE=$(pwd)
