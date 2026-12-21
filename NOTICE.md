@@ -8,4 +8,6 @@ Orchard Linux: https://github.com/OrchardLinux/orchard and https://github.com/Or
 
 Legacy iOS Kit and Asahi Linux m1n1 are external dependencies. Apple firmware must be obtained and prepared locally. No Apple firmware, modified firmware, compiled binaries, disk images or private keys are supplied.
 
-No project-wide license has been selected by the owner. Before making the repository public, review source provenance and applicable upstream terms, choose a license for the owner's own contributions, and preserve third-party notices. GPL-2.0-compatible licensing may be appropriate for contributions derived from Cascadia; do not assume all components share the same license. This notice is not a license grant.
+The owner has selected GNU General Public License version 2 only (SPDX: GPL-2.0-only) for the original project contributions, including original documentation and launcher source code, to the extent the owner holds rights in those contributions. See LICENSE. Copyright (where applicable) 2026 x0r3n.
+
+Third-party material, including any adapted code, remains subject to its applicable original license and copyright notices. This choice does not relicense upstream components, external dependencies, Apple firmware or proprietary SDK materials. Future patch contributions must preserve applicable upstream terms. Review source provenance and dependency-specific terms before public distribution, particularly for any bundled binaries or third-party code. No independent legal or complete source-provenance audit has been performed.
