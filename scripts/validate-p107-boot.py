@@ -26,6 +26,18 @@ def self_test():
               "Synthetic payload mismatch")
     b.require(b.segments(packed)[-1][2:]==(b.LAST_VA,4096,len(original),4096),
               "Synthetic last segment mismatch")
+    # Regression: a lower declared VA in a non-file-backed segment is
+    # not a reason to reject the __LAST payload operation.
+    lower = bytearray(original)
+    lower_head = struct.pack("<7I",0xfeedface,12,9,2,3,168,1)
+    zero = struct.pack("<II16s8I",1,56,b"__PAGEZERO",0,b.BASE,0,0,0,0,0,0)
+    lower[:len(lower_head+zero+first+last)] = lower_head+zero+first+last
+    lower_packed = b.pack_autoboot(bytes(lower))
+    b.require(b.segments(lower_packed)[0][2:]==(0,b.BASE,0,0),
+              "Non-file-backed segment was changed")
+    b.require(b.segments(lower_packed)[-1][2:]==(b.LAST_VA,4096,len(lower),4096),
+              "Lower-VA regression: last segment mismatch")
+    b.require(lower_packed[-4096:]==packed[-4096:],"Lower-VA regression: payload mismatch")
     for bad in (packed,bytes(original[:-1]),b"X"+bytes(original[1:])):
         try:
             b.pack_autoboot(bad)
