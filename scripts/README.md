@@ -1,3 +1,17 @@
 # Local evidence and publishing
 
 The root README and docs are ready for owner review. The full hardware log archive, installation logs and actual local boot scripts are on the owner's Mac, not included. Review and sanitize before adding selected text logs. Do not copy entire working directories, firmware, or archives into the repository. See NOTICE.md for the licensing gate before public release.
+
+## Collect the original local evidence
+
+Run [collect-local-evidence.py](collect-local-evidence.py) on the Mac that performed the installation:
+
+```sh
+python3 scripts/collect-local-evidence.py
+```
+
+The collector reads the known Orchard install/launch logs, the extracted hardware report, and relevant text changes relative to the pinned Cascadia and Orchard tools revisions. It also checks the local P107 work directory for source files, excluding firmware and build outputs. It does not collect shell history, access the device, modify source checkouts, or upload anything.
+
+It creates a review directory and ZIP in `~/Downloads`. Inspect the manifest for missing inputs and review every file before sharing. Log redaction is best-effort; do not treat it as a complete privacy audit. Original patch files may not exist if the adaptation was executed only through interactive scripts. Do not label reconstructed patches as the original tested source.
+
+After owner review, the selected files can be committed under `logs/local/` and `patches/local/` with the collection manifest. Do not commit the ZIP itself.
