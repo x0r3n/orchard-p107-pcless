@@ -17,4 +17,8 @@ ls -l /dev/dri
 systemctl --failed
 ```
 
-To repeat the fresh probe, rename the user GPU probe cache at `~/.cache/omarchy-a/gpu-probe.cache`, then reboot and launch Linux again. Inspect the new boot log for a non-cached PASS. Do not equate the probe duration with FPS. No automated tests or benchmarking are claimed here.
+To repeat the fresh probe, rename the user GPU probe cache at `~/.cache/omarchy-a/gpu-probe.cache`, then reboot and launch Linux again. Inspect the new boot log for a non-cached PASS. Do not equate the probe duration with FPS. No automated GPU performance tests or benchmarking are claimed here.
+
+## Host-side boot reproduction
+
+On 2026-12-21, the owner ran the reconstructed boot generator and validator at revision `2796f8f` on the original Mac. All five historical SHA-256 checks, the synthetic Mach-O test, and the Unicorn iBEC loader test passed. See the [validation record](../logs/boot-reproduction-validation.md). This is separate from the earlier physical boot test.
