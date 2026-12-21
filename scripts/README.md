@@ -21,4 +21,4 @@ After owner review, the selected files can be committed under `logs/local/` and 
 - [build-p107-boot.py](build-p107-boot.py): host-only candidate generation, fail-closed historical SHA-256 comparison.
 - [validate-p107-boot.py](validate-p107-boot.py): synthetic self-test and independent golden-hash/Unicorn validation.
 
-See the [reproduction guide](../docs/reproduce-p107-boot.md) for all inputs and commands. The new scripts passed Python syntax compilation and the synthetic self-test; full reproduction on the owner's Mac is still pending. No new firmware is distributed.
+See the [reproduction guide](../docs/reproduce-p107-boot.md) for all inputs and commands. The owner successfully ran the reconstruction on the original Mac: five of five historical hashes matched and the synthetic and Unicorn tests passed. See the [validation record](../logs/boot-reproduction-validation.md). Optional decryption and a fresh-machine setup remain untested. No new firmware is distributed.
