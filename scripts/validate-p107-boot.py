@@ -6,6 +6,7 @@ from pathlib import Path
 import struct
 import subprocess
 import sys
+sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 import importlib.util
