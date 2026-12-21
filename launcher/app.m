@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Copyright (where applicable) 2026 x0r3n */
 #import <objc/NSObject.h>
 #import <objc/runtime.h>
 #include <dispatch/dispatch.h>
