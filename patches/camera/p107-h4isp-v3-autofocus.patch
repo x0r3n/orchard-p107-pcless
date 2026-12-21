@@ -1,0 +1,162 @@
+--- a/drivers/media/platform/apple/apple-h4isp.c
++++ b/drivers/media/platform/apple/apple-h4isp.c
+@@ -160,6 +160,8 @@
+ #define CMD_CH_AE_BIAS_EXPOSURE_SET		0x0204
+ #define CMD_CH_AE_FRAME_RATE_MIN_GET		0x0209
+ #define CMD_CH_AE_FRAME_RATE_MIN_SET		0x020a
++#define CMD_CH_AF_ONE_SHOT			0x0407
++#define CMD_CH_FOCUS_POSITION_GET		0x0703
+ #define CMD_CH_CROP_SET				0x0801
+ #define CMD_CH_SHARPNESS_SET			0x0a09
+ #define CMD_CH_KNOB_MANUAL_CONTROL_ENABLE	0x0a13
+@@ -189,6 +191,10 @@
+ module_param(fw_log, bool, 0644);
+ MODULE_PARM_DESC(fw_log, "print the ISP firmware's own log (it is sent to the debug log otherwise)");
+ 
++static bool p107_af_test;
++module_param(p107_af_test, bool, 0400);
++MODULE_PARM_DESC(p107_af_test, "enable the experimental P107 rear one-shot autofocus control");
++
+ /* a size a camera offers: a centred cut of one of its sensor's modes */
+ struct h4isp_size {
+ 	u32 width;
+@@ -746,7 +752,10 @@
+ 
+ 	if (op == NOTE_FRAME_TIMEOUT)
+ 		dev_warn_ratelimited(isp->dev, "the firmware waited for a frame in vain\n");
+-	else if (op != NOTE_FOCUS_FAILED)	/* these cameras have no focus */
++	else if (op == NOTE_FOCUS_FAILED) {
++		if (p107_af_test && of_machine_is_compatible("apple,p107ap"))
++			dev_warn_ratelimited(isp->dev, "P107 AF: firmware reports focus driver initialization failure\n");
++	} else
+ 		dev_dbg(isp->dev, "firmware notification %#x\n", op);
+ }
+ 
+@@ -1156,6 +1165,7 @@
+ 	u32 p[CMD_WORDS] = { };
+ 	const char *which;
+ 	char name[48];
++	int ret;
+ 
+ 	if (isp->variant->setfile_name) {
+ 		which = isp->variant->setfile_name(isp, ch);
+@@ -1178,7 +1188,9 @@
+ 		p[2] = ch;
+ 		p[3] = m->va;
+ 		p[4] = fw->size;
+-		h4isp_cmd(isp, CMD_CH_SET_FILE_LOAD, p, 0x14, 1000);
++		ret = h4isp_cmd(isp, CMD_CH_SET_FILE_LOAD, p, 0x14, 1000);
++		if (p107_af_test && ch == 0 && of_machine_is_compatible("apple,p107ap"))
++			dev_info(isp->dev, "P107 AF: rear setfile %s, load result %d\n", name, ret);
+ 	}
+ 	release_firmware(fw);
+ }
+@@ -2177,7 +2189,64 @@
+ 	.mmap = vb2_fop_mmap,
+ 	.unlocked_ioctl = video_ioctl2,
+ };
++
++static bool h4isp_p107_af_test_camera(const struct h4isp_cam *cam)
++{
++	return p107_af_test && cam->ch == 0 && cam->isp->focus &&
++	       of_machine_is_compatible("apple,p107ap");
++}
++
++static int h4isp_p107_af_one_shot(struct h4isp_cam *cam)
++{
++	struct h4isp *isp = cam->isp;
++	int ret;
+ 
++	mutex_lock(&isp->lock);
++	if (!h4isp_p107_af_test_camera(cam) || isp->sensor_id[cam->ch] != 0x5690) {
++		ret = -EOPNOTSUPP;
++	} else if (isp->streaming != cam) {
++		ret = -EPIPE;
++	} else {
++		/* Experimental request: command header followed by the channel. */
++		ret = h4isp_cmd_ch(isp, CMD_CH_AF_ONE_SHOT, cam->ch, 0xc);
++		dev_info(isp->dev, "P107 AF: rear one-shot command result %d\n", ret);
++	}
++	mutex_unlock(&isp->lock);
++	return ret;
++}
++
++static int h4isp_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct h4isp_cam *cam = container_of(ctrl->handler, struct h4isp_cam, ctrls);
++	struct h4isp *isp = cam->isp;
++	u32 p[CMD_WORDS] = { };
++	int ret;
++
++	if (ctrl->id != V4L2_CID_FOCUS_ABSOLUTE ||
++	    !h4isp_p107_af_test_camera(cam))
++		return -EINVAL;
++
++	mutex_lock(&isp->lock);
++	if (isp->streaming != cam) {
++		ret = -EPIPE;
++	} else if (isp->sensor_id[cam->ch] != 0x5690) {
++		ret = -EOPNOTSUPP;
++	} else {
++		/* Header, channel, and one returned lens-position word. */
++		p[2] = cam->ch;
++		ret = h4isp_cmd(isp, CMD_CH_FOCUS_POSITION_GET, p, 0x10, 1000);
++		if (!ret) {
++			dev_info(isp->dev, "P107 AF: rear raw lens position %#x\n", p[3]);
++			if (p[3] > S32_MAX)
++				ret = -ERANGE;
++			else
++				ctrl->val = p[3];
++		}
++	}
++	mutex_unlock(&isp->lock);
++	return ret;
++}
++
+ static int h4isp_s_ctrl(struct v4l2_ctrl *ctrl)
+ {
+ 	struct h4isp_cam *cam = container_of(ctrl->handler, struct h4isp_cam, ctrls);
+@@ -2185,6 +2254,9 @@
+ 	unsigned int i;
+ 	int ret = 0;
+ 
++	if (ctrl->id == V4L2_CID_AUTO_FOCUS_START)
++		return h4isp_p107_af_one_shot(cam);
++
+ 	/*
+ 	 * kept for the next start (the ISP boots for each stream) and, while
+ 	 * the camera streams, sent at once
+@@ -2208,6 +2280,7 @@
+ 
+ static const struct v4l2_ctrl_ops h4isp_ctrl_ops = {
+ 	.s_ctrl = h4isp_s_ctrl,
++	.g_volatile_ctrl = h4isp_g_volatile_ctrl,
+ };
+ 
+ static bool h4isp_valid_rotation(int deg)
+@@ -2221,6 +2294,7 @@
+ 	struct video_device *vdev = &cam->vdev;
+ 	struct vb2_queue *q = &cam->queue;
+ 	struct v4l2_fwnode_device_properties props;
++	struct v4l2_ctrl *focus_position;
+ 	const char *rot_prop = ch == 0 ? "apple,rear-rotation" : "apple,front-rotation";
+ 	u32 cam_rot;
+ 	unsigned int i;
+@@ -2247,7 +2321,16 @@
+ 	INIT_LIST_HEAD(&cam->pending);
+ 
+ 	cam->ae_priority = 1;
+-	v4l2_ctrl_handler_init(&cam->ctrls, 3 + H4ISP_PICS);
++	v4l2_ctrl_handler_init(&cam->ctrls, 5 + H4ISP_PICS);
++	if (h4isp_p107_af_test_camera(cam)) {
++		v4l2_ctrl_new_std(&cam->ctrls, &h4isp_ctrl_ops, V4L2_CID_AUTO_FOCUS_START,
++				  0, 0, 0, 0);
++		focus_position = v4l2_ctrl_new_std(&cam->ctrls, &h4isp_ctrl_ops,
++						    V4L2_CID_FOCUS_ABSOLUTE,
++						    0, S32_MAX, 1, 0);
++		if (focus_position)
++			focus_position->flags |= V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE;
++	}
+ 	v4l2_ctrl_new_std_menu(&cam->ctrls, NULL, V4L2_CID_CAMERA_ORIENTATION,
+ 			       V4L2_CAMERA_ORIENTATION_EXTERNAL, 0, cam->desc->orientation);
+ 	ret = v4l2_fwnode_device_parse(isp->dev, &props);

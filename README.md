@@ -56,6 +56,7 @@ Follow the [checkpoint-based installation runbook](INSTALL.md) for a new P107: h
 - [Recovery and rollback limitations](docs/recovery.md)
 - [Full hardware validation report](docs/hardware-validation.md)
 - [P107 camera zoom fix and silent video recording](docs/p107-camera.md)
+- [P107 V3 rear autofocus measurements](docs/p107-autofocus-v3.md)
 - [NAND installation record](docs/nand-installation.md)
 - [PC-less boot integration notes](docs/pcless-boot.md)
 - [Reconstructed boot generation and validation](docs/reproduce-p107-boot.md)

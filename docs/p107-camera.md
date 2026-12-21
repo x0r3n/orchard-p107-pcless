@@ -33,3 +33,5 @@ To roll back, restore the original default boot entry, remove the module from `u
 Four OmaCam unit tests passed in the ARMv7h container. The ISP log showed the full rear sensor frame (2592×1944) and full front sensor frame (1280×960) scaled to 640×480. After restarting through the existing iOS launcher, SSH showed the V2 module loaded automatically and both camera devices reporting the 640×480 mode and 270° rotation.
 
 A recording made after that restart was 23.27 seconds at 480×640, 15 FPS, H.264, with no audio stream. FFmpeg decoded the entire file without errors. The running OmaCam used `OMACAM_AUDIO=0` and `PATH=/usr/bin`, where FFmpeg belonged to the system package. Autofocus and long-duration recording are outside this validation.
+
+See the separate [H4ISP V3 autofocus experiment](p107-autofocus-v3.md) for rear one-shot autofocus and lens-position measurements.
