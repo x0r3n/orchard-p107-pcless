@@ -30,3 +30,10 @@ id_ed25519*
 **/ramdisk
 **/devicetree
 **/kloader
+
+# Local boot reconstruction inputs and outputs
+repro-*/
+*.keys.json
+p107-keys.json
+keys.json
+build-manifest.json
