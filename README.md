@@ -44,8 +44,16 @@ Jailbroken iOS 9.3.6
 
 An active jailbreak is required. This is not an untethered cold boot. The initial NAND install and boot payload preparation require a host.
 
+## Start here: install from scratch
+
+Follow the [checkpoint-based installation runbook](INSTALL.md) for a new P107: host setup, jailbreak/SSH prerequisites, manual NAND partitioning, Orchard installation, verified boot generation, staged deployment, launcher, validation and recovery. The new setup/deployment helpers and the end-to-end clean-machine procedure have not yet been validated on another physical device. No automated partition writes or proprietary firmware are included.
+
 ## Documentation and source
 
+- [Full installation runbook](INSTALL.md)
+- [Manual HFS/LwVM partitioning](docs/partitioning.md)
+- [Firmware and boot input acquisition](docs/boot-inputs.md)
+- [Recovery and rollback limitations](docs/recovery.md)
 - [Full hardware validation report](docs/hardware-validation.md)
 - [NAND installation record](docs/nand-installation.md)
 - [PC-less boot integration notes](docs/pcless-boot.md)
