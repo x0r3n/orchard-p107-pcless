@@ -1,0 +1,83 @@
+#!/bin/sh
+set -eu
+
+controller=36400000.usb
+driver=/sys/bus/platform/drivers/ehci-platform
+compatible=/sys/firmware/devicetree/base/compatible
+
+if ! test -r "$compatible" ||
+   ! tr '\000' '\n' < "$compatible" | grep -Fxq apple,p107ap; then
+    exit 0
+fi
+
+controller_path=$(readlink -f "/sys/bus/platform/devices/$controller")
+test -d "$controller_path"
+
+is_p107_radio()
+{
+    case "$1" in
+        "$controller_path"/usb*/*-3) ;;
+        *) return 1 ;;
+    esac
+    test "$(cat "$1/idVendor" 2>/dev/null)" = 0a5c &&
+        test "$(cat "$1/idProduct" 2>/dev/null)" = bd1a
+}
+
+radio_has_interface()
+{
+    for radio in "$controller_path"/usb*/*-3; do
+        is_p107_radio "$radio" || continue
+        for interface in /sys/class/net/*; do
+            test -d "$interface/wireless" || test -e "$interface/phy80211" || continue
+            device=$(readlink -f "$interface/device" 2>/dev/null) || continue
+            case "$device" in
+                "$radio"|"$radio:"*|"$radio/"*) return 0 ;;
+            esac
+        done
+    done
+    return 1
+}
+
+wait_for_radio()
+{
+    remaining=15
+    until radio_has_interface; do
+        test "$remaining" -gt 0 || return 1
+        sleep 1
+        remaining=$((remaining - 1))
+    done
+}
+
+cycle_controller()
+{
+    for child in "$controller_path"/usb*/*; do
+        test -r "$child/idVendor" || continue
+        if ! is_p107_radio "$child"; then
+            echo "Unexpected USB device on the internal controller. Recovery skipped." >&2
+            return 1
+        fi
+    done
+
+    if test -e "$driver/$controller"; then
+        printf '%s\n' "$controller" > "$driver/unbind"
+        sleep 1
+    fi
+    printf '%s\n' "$controller" > "$driver/bind"
+}
+
+if wait_for_radio; then
+    echo "Internal BCM4334 Wi-Fi interface is present."
+    exit 0
+fi
+
+for attempt in 1 2; do
+    echo "BCM4334 interface missing. Power-cycling its internal EHCI controller ($attempt/2)."
+    cycle_controller
+    if wait_for_radio; then
+        echo "Internal BCM4334 Wi-Fi interface recovered."
+        exit 0
+    fi
+done
+
+echo "BCM4334 interface did not appear after two attempts." >&2
+exit 1

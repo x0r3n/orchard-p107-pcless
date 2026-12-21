@@ -1,0 +1,13 @@
+[Unit]
+Description=Recover missing internal Wi-Fi on iPad mini P107 at boot
+After=systemd-udevd.service systemd-modules-load.service
+Before=network-online.target
+ConditionPathExists=/sys/bus/platform/devices/36400000.usb
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/p107-wifi-boot-recovery
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target

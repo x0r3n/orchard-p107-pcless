@@ -49,6 +49,23 @@ sudo rm /etc/udev/rules.d/99-p107-wifi-recovery.rules
 sudo udevadm control --reload-rules
 ```
 
+## Recover a missing adapter at boot
+
+In a subsequent launcher boot, the internal EHCI root hub was present but the BCM4334 did not enumerate at all. The udev authorization rule was installed and had no device to act on. Rebinding the internal EHCI controller restored enumeration and NetworkManager reconnected.
+
+The [boot recovery script](../workarounds/p107-wifi-boot-recovery) and [systemd unit](../workarounds/p107-wifi-boot-recovery.service) automate that recovery. The script checks the P107 device tree, port and USB ID. It waits up to 15 seconds for the radio's interface and power-cycles only the internal `36400000.usb` controller if needed, at most twice. It leaves the separate USB gadget connection and USB authorization defaults alone. The existing udev rule remains useful for the separate case where the radio enumerates but is unauthorized.
+
+```sh
+sudo install -Dm755 workarounds/p107-wifi-boot-recovery /usr/local/libexec/p107-wifi-boot-recovery
+sudo install -m644 workarounds/p107-wifi-boot-recovery.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now p107-wifi-boot-recovery.service
+```
+
+On the P107, the installed unit did nothing to a healthy radio. In a separate live test, the Broadcom driver was detached to reproduce a missing wireless interface. The unit recovered the interface on its first controller cycle, NetworkManager obtained an address, and the gateway answered 3 of 3 pings. Wi-Fi SSH succeeded afterward. The unit was enabled for boot. Its execution during a subsequent full launcher boot has not yet been verified.
+
+To disable automatic boot recovery, run `sudo systemctl disable p107-wifi-boot-recovery.service`.
+
 ## Remaining investigation
 
 The immediate failure is USB authorization after device re-enumeration. The exact kernel or userspace mechanism setting or retaining the unauthorized state is not established. A comparison with the stock host-assisted Orchard boot path has not been performed. This workaround is not a kernel fix, and three successful cycles do not establish comprehensive power management support. No bootloader or NAND partition changes were required.
