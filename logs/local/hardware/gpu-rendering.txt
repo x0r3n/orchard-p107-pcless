@@ -1,0 +1,1 @@
+Dec 21 03:52:28 omarchy-a omarchy-gpu-probe[573]: GPU desktop after 1.3 s: GPU-PROBE PASS renderer=PowerVR SGX543MP2 egl=device size=768x1024 render=/dev/dri/renderD128 display=/dev/dri/card1
