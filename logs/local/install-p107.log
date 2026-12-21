@@ -7,9 +7,9 @@
 [002.7] [shown] Orchard Installer · Omarchy A 0.6.2
 [002.7] [shown]   Install tools published with Orchard dev-20261220.1207
 [002.9] [shown] ✓ iPad mini 1 (Global) in pwned DFU mode
-[002.9] [shown] Create your account  Your iPad is getting ready in the meantime.
-[002.9] [shown] ! If your Mac asks to allow an accessory, click Allow.
-[002.9] [shown]   Username           tablet
+[003.0] [shown] Create your account  Your iPad is getting ready in the meantime.
+[003.0] [shown] ! If your Mac asks to allow an accessory, click Allow.
+[003.0] [shown]   Username           tablet
 [003.1] [orchard] timing: download root.map.json: 0.0 MB in 0.4 s (0.0 MB/s)
 [004.2] [orchard] orchard: dev from https://github.com/OrchardLinux/orchard/releases/download/dev-20261220.1207/
 [004.2] [orchard] 23:48:25.773 ibss: m1n1 for p107: Orchard's published build
@@ -38,7 +38,7 @@
 [046.9] [orchard] 23:49:08.478 timing: put platform layer: 18.5 MB in 2.8 s (6.7 MB/s)
 [047.0] [orchard] 23:49:08.554 timing: put firmware: 0.4 MB in 0.0 s (12.7 MB/s)
 [048.8] [orchard] 23:49:10.365 timing: put kernel package: 18.5 MB in 1.8 s (10.2 MB/s)
-[048.9] [orchard] 23:49:10.365 timing: install pressed
+[048.8] [orchard] 23:49:10.365 timing: install pressed
 [048.9] [orchard] 23:49:10.489 install: Omarchy A 0.6.2 with kernel package linux-orchard-dev-apple-armv7 20261220.1207-1
 [049.0] [orchard] 23:49:10.613 timing: plan written in 0.1 s; partitions {"root":"/dev/nbd0p2","boot":"/dev/nbd0p1"}
 [049.0] [orchard] 23:49:10.618 timing: stream starts
