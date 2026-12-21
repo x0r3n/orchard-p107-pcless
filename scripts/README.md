@@ -15,3 +15,10 @@ The collector reads the known Orchard install/launch logs, the extracted hardwar
 It creates a review directory and ZIP in `~/Downloads`. Inspect the manifest for missing inputs and review every file before sharing. Log redaction is best-effort; do not treat it as a complete privacy audit. Original patch files may not exist if the adaptation was executed only through interactive scripts. Do not label reconstructed patches as the original tested source.
 
 After owner review, the selected files can be committed under `logs/local/` and `patches/local/` with the collection manifest. Do not commit the ZIP itself.
+
+## Reconstructed P107 boot generation
+
+- [build-p107-boot.py](build-p107-boot.py): host-only candidate generation, fail-closed historical SHA-256 comparison.
+- [validate-p107-boot.py](validate-p107-boot.py): synthetic self-test and independent golden-hash/Unicorn validation.
+
+See the [reproduction guide](../docs/reproduce-p107-boot.md) for all inputs and commands. The new scripts passed Python syntax compilation and the synthetic self-test; full reproduction on the owner's Mac is still pending. No new firmware is distributed.
