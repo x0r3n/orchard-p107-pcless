@@ -41,7 +41,7 @@ orchard --version
 orchard doctor
 ```
 
-Check the version against 0.4.38 / aa1c3e87a915. If using a published CLI instead, review its checksum and version before using it. Do not silently substitute the latest installer. Podman is not a required dependency for every published-image install; install it only if a needed Orchard build actually requires containers.
+The tested published CLI reported 0.4.38 / aa1c3e87a915. A locally compiled binary may not carry the release version metadata (upstream promotion fills its version slot); verify the exact source checkout instead and record the binary version/hash. If using a published CLI, review its checksum and version before using it. Do not silently substitute the latest installer. Podman is not a required dependency for every published-image install; install it only if a needed Orchard build actually requires containers.
 
 Obtain [Legacy iOS Kit](https://github.com/LukeZGD/Legacy-iOS-Kit) through its official release or repository. Its exact original checkout revision was not captured; record the revision or release you use. Follow its setup instructions. The tested Mac paths were:
 
@@ -105,7 +105,7 @@ orchard install omarchy-a --boot ibss --no-kloader --no-split --ssh \
     --channel stable --orchard dev --log "$HOME/orchard-disks/install-nand-p107.log"
 ```
 
-The stable/dev selections are **moving channels**, not immutable pins. Inspect the installer log for the recipe tag, distribution and kernel package. To reproduce the historical combination, obtain the corresponding archived release/index from upstream and check the CLI documentation for selecting it. Do not claim identical installation if the releases differ. See [pinned CLI install documentation](https://github.com/OrchardLinux/tools/blob/aa1c3e87a9154838ce8e680f529e44d1c6f6c558/docs/install.md) for manifest/index sources. Exact archived distribution manifest availability has not been verified.
+The stable/dev selections are **moving channels**, not immutable pins. The [Omarchy A v0.6.2 release](https://github.com/OrchardLinux/omarchy-a/releases/tag/v0.6.2) exists; the pinned CLI's [index resolver](https://github.com/OrchardLinux/tools/blob/aa1c3e87a9154838ce8e680f529e44d1c6f6c558/crates/runtime/src/distributions.rs) constructs release index URLs of the form `https://github.com/OrchardLinux/omarchy-a/releases/download/v0.6.2/index.toml`. If this archived index is available and reviewed, it may replace `omarchy-a --channel stable` in the historical command (pass the URL as the install source, omit --channel). This would pin the root release, not the Orchard kernel/platform build. The archived index asset was not fetched successfully in the validation environment. The pinned CLI's [Orchard selector](https://github.com/OrchardLinux/tools/blob/aa1c3e87a9154838ce8e680f529e44d1c6f6c558/crates/flow/src/rules.rs) accepts dev, latest and numeric release tags, not timestamped dev tags, so do not simply pass --orchard dev-20261220.1207. Exact recreation of the full historical NAND installation remains dependent on upstream archived assets and a suitable install path. Inspect the log for actual recipe tag, distro and kernel; stop before approving writes if exact historical reproduction is required and they differ. See [pinned CLI install documentation](https://github.com/OrchardLinux/tools/blob/aa1c3e87a9154838ce8e680f529e44d1c6f6c558/docs/install.md).
 
 Review the displayed erase plan before entering yes: only the dedicated Linux region may be erased; iOS System and Data must be preserved. Create a unique Linux user password and PIN. The original plan placed ext4 root on p3 and a 512 MiB FAT boot partition on p4. The original initial ready check timed out after installation had completed. If the same happens, inspect the log, do not immediately reinstall.
 
@@ -121,7 +121,7 @@ Verify the installed Linux desktop, touch, CPU, GPU and Wi-Fi, and that iOS stil
 
 ## 5. Generate and validate PC-less files
 
-Back on the Mac, from this repo, obtain the exact historical published m1n1 ARMv7 Mach-O and firmware inputs using [acquisition notes](docs/boot-inputs.md). Reuse known-good local decrypted files if available. The fresh encrypted-input path is not yet validated end-to-end.
+Back on the Mac, from this repo, obtain the exact historical published m1n1 ARMv7 Mach-O and firmware inputs using [acquisition notes](docs/boot-inputs.md). Reuse known-good local decrypted files if available. The acquisition notes include a verified historical recipe URL/blob and a source-key/checksum-gated m1n1 downloader. The real fresh encrypted-input path and release asset retrieval are not yet validated end-to-end.
 
 ```sh
 export PY="$WORK/.venv/bin/python"
