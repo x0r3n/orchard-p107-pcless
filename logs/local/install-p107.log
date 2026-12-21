@@ -14,7 +14,7 @@
 [004.2] [orchard] orchard: dev from https://github.com/OrchardLinux/orchard/releases/download/dev-20261220.1207/
 [004.2] [orchard] 23:48:25.773 ibss: m1n1 for p107: Orchard's published build
 [004.2] [orchard] 23:48:25.774 ibss: Preparing m1n1
-[004.4] [orchard] 23:48:25.649 ibss: Preparing the patched iBoot
+[004.4] [orchard] 23:48:25.942 ibss: Preparing the patched iBoot
 [004.6] [orchard] 23:48:26.206 ibss: Sending the patched iBEC to the iBSS (kDFU)
 [006.0] [orchard] 23:48:27.567 ibss: Waiting for the patched iBEC
 [008.4] [shown]   Password           (hidden)
