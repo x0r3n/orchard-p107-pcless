@@ -1,6 +1,6 @@
 # Local evidence and publishing
 
-The root README and docs are ready for owner review. The full hardware log archive, installation logs and actual local boot scripts are on the owner's Mac, not included. Review and sanitize before adding selected text logs. Do not copy entire working directories, firmware, or archives into the repository. See NOTICE.md for the licensing gate before public release.
+The root README and docs are ready for owner review. The owner has supplied a local evidence archive; the collected logs and revision records are now included under `logs/local/` and `patches/local/`. No original boot-generation scripts were found in that archive. Review and sanitize any additional files before adding them. Do not copy entire working directories, firmware, or archives into the repository. See NOTICE.md for the licensing gate before public release.
 
 ## Collect the original local evidence
 
