@@ -1,5 +1,7 @@
 # Orchard P107 PC-less boot
 
+[![License: GPL-2.0-only](https://img.shields.io/badge/license-GPL--2.0--only-blue.svg)](LICENSE)
+
 Independent hardware validation and experimental standalone Linux boot integration for the **Apple iPad mini 1 Global (A1455 / iPad2,7 / P107)**. Tested on physical hardware on 2026-12-21.
 
 Omarchy A runs natively on internal NAND alongside the original jailbroken iOS 9.3.6 installation. A native ARMv7 UIKit launcher starts the installed system through a Cascadia-derived boot path and Orchard m1n1. No computer, USB cable, Pico or external storage is needed for subsequent Linux boots after setup and jailbreak activation.
@@ -76,4 +78,8 @@ See the launcher README for build selection, root/mobile checks and the security
 - [Legacy iOS Kit](https://github.com/LukeZGD/Legacy-iOS-Kit)
 - [Asahi Linux m1n1](https://github.com/AsahiLinux/m1n1)
 
-Thanks to the upstream developers. See NOTICE.md before redistribution; no project-wide license has been selected yet.
+Thanks to the upstream developers.
+
+## License
+
+Original project contributions are licensed under the GNU General Public License, version 2 only (`GPL-2.0-only`), as set out in [LICENSE](LICENSE). Copyright (where applicable) 2026 x0r3n. Third-party components and contributions retain their respective licenses and copyright notices; see [NOTICE.md](NOTICE.md). No license is granted here for Apple firmware or other external proprietary materials.
