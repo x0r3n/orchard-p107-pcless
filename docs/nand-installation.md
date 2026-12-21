@@ -1,6 +1,6 @@
 # NAND installation record
 
-This is a record of the successful test, not a general partitioning guide. Back up before touching the partition table. The owner retained iOS 9.3.6 and resized its Data volume to about 3 GiB using dualbootstuff 1.0.7a. The remaining space was assigned to Linux. Exact operations depend on the device's existing layout. Do not copy another device's GPT or UUIDs.
+This is a record of the successful test, not a general partitioning guide. For a new device see the [checkpoint-based install guide](../INSTALL.md) and [manual partitioning guide](partitioning.md). Back up before touching the partition table. The owner retained iOS 9.3.6 and resized its Data volume to about 3 GiB using dualbootstuff 1.0.7a. The remaining space was assigned to Linux. Exact operations depend on the device's existing layout. Do not copy another device's GPT or UUIDs.
 
 Jailbreak-assisted kDFU through Legacy iOS Kit worked; the initial BootROM DFU path did not. The installer used Orchard CLI 0.4.38 and development recipes dev-20261220.1207:
 
