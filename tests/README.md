@@ -1,5 +1,9 @@
 # Validation checklist
 
+## Offline installation-helper checks
+
+From the repository root, run `python3 tests/test-install-helpers.py`. The new helper suite passed seven tests in the Linux validation container on 2026-12-21: shell syntax (including remote deploy body), synthetic private key extraction and no-overwrite, invalid recipe/keys rejection, repository output refusal, invalid deployment hash stops before SSH/SCP, m1n1 publication checksum/source-key checks and macOS guard. This is not a real firmware download, macOS setup, SSH deployment or physical-device test. See [validation record](../logs/install-helper-validation.md).
+
 Completed on one physical P107: NAND install, root persistence, iOS reboot, native launcher build/install, root and mobile helper checks (exit 0), launcher boot, both CPU and GPU cores initialized, fresh GPU probe, touch, Wi-Fi, USB networking.
 
 For maintainers, useful read-only evidence commands on the running Linux system:
