@@ -34,3 +34,7 @@ The helper validates ownership, permissions, model/build, partition node presenc
 ## Scope
 
 Orchard kernel and root filesystem were used, not a full Cascadia distribution. P106 is untested. The owner's native launcher booted Linux successfully. Recovery fallback was exercised through a diagnostic bootloader during development; the final app's diagnostic button was not independently tested.
+
+## Local source provenance update
+
+The owner supplied a local evidence export on 2026-12-21. It confirms the pinned checkout revisions and contains zero exported source diffs or local boot-generation scripts. See [patch export status](../patches/README.md). The working implementation remains documented, but its exact interactive boot-generation source is not recovered by this export.
