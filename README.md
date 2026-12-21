@@ -19,7 +19,7 @@ Omarchy A runs natively on internal NAND alongside the original jailbroken iOS 9
 | GPU | PowerVR SGX543MP2 rev 1.2.2, two cores initialized |
 | Fresh rendering probe | PASS, 1.3 s, 768x1024 |
 | Desktop | Labwc / Wayland / GLES2 |
-| Touch, Wi-Fi, USB networking | Working |
+| Touch, Wi-Fi, USB networking | Working; Wi-Fi resume requires a [local workaround](docs/wifi-suspend-resume.md) |
 | Original iOS | Retained and bootable |
 | Native iOS launcher | v0.1.0, installed and used to boot Linux |
 
@@ -51,6 +51,7 @@ An active jailbreak is required. This is not an untethered cold boot. The initia
 - [PC-less boot integration notes](docs/pcless-boot.md)
 - [Reconstructed boot generation and validation](docs/reproduce-p107-boot.md)
 - [Known issues and test scope](docs/known-issues.md)
+- [BCM4334 Wi-Fi suspend/resume workaround](docs/wifi-suspend-resume.md)
 - [Launcher source and build instructions](launcher/README.txt)
 - [Recorded GPU diagnostics](logs/gpu-rendering.txt)
 - [Collected installation and hardware logs](logs/local/README.md)
