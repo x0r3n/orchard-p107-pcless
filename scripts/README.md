@@ -1,4 +1,17 @@
-# Local evidence and publishing
+# Host preparation, deployment, validation and evidence
+
+## Fresh-device installation helpers
+
+Follow [INSTALL.md](../INSTALL.md) in order. New helpers (not yet run end-to-end on hardware):
+
+- [setup-macos.sh](setup-macos.sh): default read-only host tool check; explicit --prepare creates pinned source checkouts and a local venv, --fetch-ipsw downloads and verifies the historical IPSW. No global installation or device access.
+- [prepare-p107-keys.py](prepare-p107-keys.py): extract matching IMG3 IV/key pairs from a local schema-1 P107 Orchard recipe into a new private file outside this repo; optional real-firmware decryption remains untested.
+- [deploy-p107-boot.sh](deploy-p107-boot.sh): --check OUT KLOADER is a local six-hash gate. --apply requires the verified local USB SSH session, confirms exact iOS identity/partition-node presence, refuses existing files, requires explicit confirmation, stages and reads back files. No partition writes, automatic boot or rollback.
+- [verify-device.sh](verify-device.sh): run with sudo on the installed Linux device; checks core layout, prints other observations for manual review (may activate the normal /boot automount).
+
+Use bash or sh explicitly as shown in the installation guide. Keep the known-good output and device backup private. No automatic NAND partitioning is provided.
+
+## Local evidence and publishing
 
 The root README and docs are ready for owner review. The owner has supplied a local evidence archive; the collected logs and revision records are now included under `logs/local/` and `patches/local/`. No original boot-generation scripts were found in that archive. Review and sanitize any additional files before adding them. Do not copy entire working directories, firmware, or archives into the repository. See NOTICE.md for the licensing gate before public release.
 
