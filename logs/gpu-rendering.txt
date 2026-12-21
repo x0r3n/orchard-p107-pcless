@@ -1,0 +1,16 @@
+Owner-supplied diagnostic excerpts, 2026-12-21. Fresh probe after cache invalidation.
+
+Dec 21 03:52:28 omarchy-a omarchy-gpu-probe[573]: GPU desktop after 1.3 s: GPU-PROBE PASS renderer=PowerVR SGX543MP2 egl=device size=768x1024 render=/dev/dri/renderD128 display=/dev/dri/card1
+
+[    0.370760] apple-sgx 35100000.gpu: SGX543MP2 rev 1.2.2, 2 core(s) up, clocks on
+[    0.371780] apple-sgx 35100000.gpu: [drm] screen: 768x1024 at 0x9f6fc000, through the 2D engine or the display's layer base
+[    0.372450] [drm] Initialized apple_sgx 0.1.0 for 35100000.gpu on minor 1
+[    0.372473] apple-sgx 35100000.gpu: [drm] render node: buffers at GPU 0x80800000-0xf0000000, code base 0x9a000000
+[    0.372771] apple-sgx 35100000.gpu: Direct firmware load for apple/sgx543.fw failed with error -2
+[    0.372788] apple-sgx 35100000.gpu: no apple/sgx543.fw (from the IPSW's kernelcache): -2
+[    0.372811] apple-sgx 35100000.gpu: microkernel did not start: -2
+[   41.356367] apple-sgx 35100000.gpu: mapped GPU 0x00001000-0x00002000 (1 pages)
+[   41.356625] apple-sgx 35100000.gpu: 2D engine: framebuffer 768x1024, 768 px lines, at GPU 0x90000000
+[   41.357001] apple-sgx 35100000.gpu: starting the microkernel: code at GPU 0x80000000, page directory 0x9b040000
+[   41.357167] apple-sgx 35100000.gpu: microkernel is up: host[0] 0x00000001
+[   42.580067] apple-sgx 35100000.gpu: [drm] the kernel's parameter buffer: 0x89000000, 8516 KiB
