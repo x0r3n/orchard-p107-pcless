@@ -7,5 +7,5 @@
 [   11.839898]  applesftl0lwvm: LwVM: applesftl0lwvm1
 [   11.840135] apple-sftl apple-sftl.0.auto: applesftl0lwvm: 1 scattered LwVM partitions, read-write through the write fence
 [   18.391387] EXT4-fs (applesftl0p3): mounted filesystem [UUID] r/w with ordered data mode. Quota mode: disabled.
-[   19.803800] systemd[1]: systemd 262.2-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+[   19.803800] systemd[1]: systemd 262.2-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF +XKBCOMMON +UTMP +LIBARCHIVE)
 [   23.895889] EXT4-fs (applesftl0p3): re-mounted [UUID] r/w. Quota mode: disabled.
