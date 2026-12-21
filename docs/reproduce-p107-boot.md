@@ -8,6 +8,8 @@ These scripts only create files on the host. They do not connect to an iPad, par
 
 ## Inputs
 
+For acquisition on a new Mac, see [boot input acquisition](boot-inputs.md) and the [host setup section](../INSTALL.md#1-prepare-macos). The local Python environment may need to be recreated using setup-macos.sh --prepare after cleanup.
+
 - Original `iPad2,7_8.4.1_12H321_Restore.ipsw`, SHA-256 `5d5506635af7aa15ea47f2731f5dbd8c4ebebe0d71a413f3b866ff58d796fc5a`.
 - Orchard published ARMv7 m1n1 Mach-O, 716800 bytes, from the tested recipe `dev-20261220.1207`. The original cache path ends in `components/m1n1-armv7-published/8194e3c668f547755f7bdae16fb6da0d601e7f959b0aa769cedd0d3a4bdb8224/m1n1-armv7.macho`. The cache directory identifier is not asserted to be the Mach-O SHA-256.
 - Project Cascadia checkout at `c1d3d4aae635e32c35f2f49ba082221b40ee914a`. The builder imports the pinned upstream patcher and IMG3/LZSS tools without editing them.
