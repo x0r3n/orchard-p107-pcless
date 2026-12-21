@@ -1,0 +1,87 @@
+diff --git a/src/controller.cpp b/src/controller.cpp
+index 964b134..3423840 100644
+--- a/src/controller.cpp
++++ b/src/controller.cpp
+@@ -429,7 +429,9 @@ void Controller::startRecording()
+     const QString path = videoPath(directory);
+     const int token = m_token, turn = m_rotation;
+     CameraWorker *worker = m_worker;
+-    QMetaObject::invokeMethod(worker, [worker, token, path, turn] { worker->startRecording(token, path, turn, true); }, Qt::QueuedConnection);
++    const bool withAudio = qEnvironmentVariable("OMACAM_AUDIO") != QStringLiteral("0");
++    log(QStringLiteral("recording audio: %1").arg(withAudio ? QStringLiteral("enabled") : QStringLiteral("disabled")));
++    QMetaObject::invokeMethod(worker, [worker, token, path, turn, withAudio] { worker->startRecording(token, path, turn, withAudio); }, Qt::QueuedConnection);
+     m_recordToken = token; m_recording = true; m_recordElapsed.start(); m_recordUiTimer.start(); Q_EMIT changed();
+     Q_EMIT toast(QStringLiteral("Recording started"));
+ }
+@@ -446,8 +448,12 @@ void Controller::onRecordingFinished(int token, const QString &path, const QStri
+     if (token != m_recordToken) return;
+     m_recording = false; m_recordUiTimer.stop(); Q_EMIT changed();
+     if (error.isEmpty() && !path.isEmpty()) {
++        log(QStringLiteral("saved video: %1").arg(path));
+         setLastPhoto(path); Q_EMIT toast(QStringLiteral("Saved video"));
+-    } else Q_EMIT toast(error.isEmpty() ? QStringLiteral("Couldn't save video") : error);
++    } else {
++        log(QStringLiteral("video failed: %1").arg(error));
++        Q_EMIT toast(error.isEmpty() ? QStringLiteral("Couldn't save video") : error);
++    }
+ }
+ 
+ void Controller::onStillDone(int token, const QString &path, QSize size, const QString &error)
+diff --git a/src/core/orientation.cpp b/src/core/orientation.cpp
+index 9bde4b6..63a645a 100644
+--- a/src/core/orientation.cpp
++++ b/src/core/orientation.cpp
+@@ -90,6 +90,8 @@ qint64 memoryKiB(const QString &meminfo)
+ 
+ QSize previewTarget(qint64 memory, bool software)
+ {
++    if (memory > 0 && memory <= 512LL * 1024)
++        return QSize(640, 480);
+     const bool small = memory > 0 && memory <= 2LL * 1024 * 1024;
+     return small || software ? QSize(1280, 720) : QSize(1920, 1080);
+ }
+diff --git a/src/core/photos.cpp b/src/core/photos.cpp
+index 95d972e..798365c 100644
+--- a/src/core/photos.cpp
++++ b/src/core/photos.cpp
+@@ -103,6 +103,7 @@ QStringList ffmpegVideoArgs(int width, int height, PixelFormat format, int rotat
+     if (withAudio) args << QStringLiteral("-c:a") << QStringLiteral("aac") << QStringLiteral("-b:a")
+                         << QStringLiteral("64k") << QStringLiteral("-ac") << QStringLiteral("1")
+                         << QStringLiteral("-shortest");
++    else args << QStringLiteral("-an");
+     args << QStringLiteral("-movflags") << QStringLiteral("frag_keyframe+empty_moov+default_base_moof")
+          << QStringLiteral("-y") << path;
+     return args;
+diff --git a/tests/tst_orientation.cpp b/tests/tst_orientation.cpp
+index aaf6433..6f6ac70 100644
+--- a/tests/tst_orientation.cpp
++++ b/tests/tst_orientation.cpp
+@@ -139,6 +139,8 @@ private Q_SLOTS:
+     {
+         QCOMPARE(previewTarget(3 * 1024 * 1024, false), QSize(1920, 1080)); // A10, 3 GB
+         QCOMPARE(previewTarget(1938292, false), QSize(1280, 720));          // A9, 2 GB
++        QCOMPARE(previewTarget(485388, false), QSize(640, 480));
++        QCOMPARE(previewTarget(512 * 1024, true), QSize(640, 480));
+         QCOMPARE(previewTarget(990000, false), QSize(1280, 720));           // A7, 1 GB
+         QCOMPARE(previewTarget(8 * 1024 * 1024, true), QSize(1280, 720));   // no GPU
+         QCOMPARE(previewTarget(0, false), QSize(1920, 1080));               // unknown
+diff --git a/tests/tst_photos.cpp b/tests/tst_photos.cpp
+index fbe00e9..c62dd91 100644
+--- a/tests/tst_photos.cpp
++++ b/tests/tst_photos.cpp
+@@ -83,6 +83,15 @@ private Q_SLOTS:
+         QVERIFY(args.contains(QStringLiteral("transpose=1,scale=-2:640")));
+         QVERIFY(args.contains(QStringLiteral("libx264")));
+         QVERIFY(args.contains(QStringLiteral("/tmp/out.mp4")));
++
++        const QStringList silent = ffmpegVideoArgs(
++            640, 480, PixelFormat::YUYV, 90, false, "/tmp/silent.mp4");
++        QVERIFY(silent.contains(QStringLiteral("-an")));
++        QVERIFY(silent.contains(QStringLiteral("libx264")));
++        QVERIFY(!silent.contains(QStringLiteral("alsa")));
++        QVERIFY(!silent.contains(QStringLiteral("default")));
++        QVERIFY(!silent.contains(QStringLiteral("aac")));
++        QVERIFY(!silent.contains(QStringLiteral("-shortest")));
+     }
+ };
+ 

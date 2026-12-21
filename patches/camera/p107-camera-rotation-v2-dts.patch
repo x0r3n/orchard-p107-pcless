@@ -1,0 +1,60 @@
+--- a/p107.dts
++++ b/p107.dts
+@@ -390,10 +390,26 @@
+ 				phandle = <0x15>;
+ 				reg = <0x3c>;
+ 				system-power-controller;
++
++				camera_ldo@21 {
++					compatible = "apple,pmu-pwrsw";
++					enable = <0x80>;
++					mask = <0x80>;
++					phandle = <0x1000>;
++					reg = <0x21>;
++				};
+ 
+ 				charger@3d {
+ 					compatible = "apple,pmu-d1946-charger";
+ 					reg = <0x3d>;
++				};
++
++				focus_ldo@2140 {
++					compatible = "apple,pmu-pwrsw";
++					enable = <0x40>;
++					mask = <0x40>;
++					phandle = <0x1001>;
++					reg = <0x21>;
+ 				};
+ 
+ 				pmu_rtc: rtc {
+@@ -498,13 +514,18 @@
+ 			compatible = "apple,s5l8940x-pmgr-clk-gate";
+ 			phandle = <0x0e>;
+ 			reg = <0xf101048 0x04>;
+-			status = "disabled";
++			status = "okay";
+ 		};
+ 
+ 		isp: isp@a000000 {
++			apple,front-rotation = <0x10e>;
++			apple,rear-rotation = <0x10e>;
++			apple,sensor-type = <0x0b>;
++			apple,sensors = <0x5690 0x9760>;
+ 			clocks = <0x0e>;
+ 			compatible = "apple,s5l8940x-isp";
+-			front-enable-gpios = <0x03 0x46 0x01>;
++			focus-supply = <0x1001>;
++			front-enable-gpios = <0x03 0x46 0x00>;
+ 			interrupt-names = "isp", "dart";
+ 			interrupts = <0x07 0x75>;
+ 			phandle = <0x31>;
+@@ -514,7 +535,8 @@
+ 			rear-enable-gpios = <0x03 0x44 0x00>;
+ 			reg = <0xa000000 0x100000 0xa400000 0x2000 0xf101048 0x04>;
+ 			reg-names = "isp", "dart", "ps";
+-			status = "disabled";
++			status = "okay";
++			vdd-supply = <0x1000>;
+ 		};
+ 
+ 		mca_ps: mca-ps@f101140 {

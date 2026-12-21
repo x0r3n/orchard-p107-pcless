@@ -1,0 +1,135 @@
+diff --git a/drivers/media/platform/apple/apple-h4isp.c b/drivers/media/platform/apple/apple-h4isp.c
+index eff553fc8..a3756c87f 100644
+--- a/drivers/media/platform/apple/apple-h4isp.c
++++ b/drivers/media/platform/apple/apple-h4isp.c
+@@ -64,6 +64,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+ #include <linux/iopoll.h>
++#include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/pinctrl/consumer.h>
+@@ -238,6 +239,40 @@ static const struct h4isp_cam_desc h4isp_rear_5mp_desc = {
+ 	h4isp_rear_sizes_5mp, ARRAY_SIZE(h4isp_rear_sizes_5mp),
+ };
+ 
++/* P107: full-field ISP scaling from sensor mode 0. */
++static const struct h4isp_size h4isp_p107_rear_sizes[] = {
++    { 1280, 720,  0, 0x1800 },
++    { 1280, 960,  0, 0x1800 },
++    { 1280, 800,  0, 0x1800 },
++    { 1920, 1080, 0, 0x1800 },
++    { 2592, 1944, 0, 0x1800 },
++    { 640,  480,  0, 0x1800 },
++    { 640,  360,  0, 0x1800 },
++};
++
++static const struct h4isp_size h4isp_p107_front_sizes[] = {
++    { 640,  480, 0, 0x1df8 },
++    { 1280, 960, 0, 0x1df8 },
++    { 1280, 720, 0, 0x1df8 },
++    { 640,  360, 0, 0x1df8 },
++    { 320,  240, 0, 0x1df8 },
++};
++
++static const struct h4isp_cam_desc h4isp_p107_descs[] = {
++    {
++        "rear", "Rear camera",
++        V4L2_CAMERA_ORIENTATION_BACK,
++        h4isp_p107_rear_sizes,
++        ARRAY_SIZE(h4isp_p107_rear_sizes)
++    },
++    {
++        "front", "Front camera",
++        V4L2_CAMERA_ORIENTATION_FRONT,
++        h4isp_p107_front_sizes,
++        ARRAY_SIZE(h4isp_p107_front_sizes)
++    },
++};
++
+ struct h4isp;
+ 
+ /* what differs between the SoCs and boards the ISP is in */
+@@ -1614,7 +1649,7 @@ static int h4isp_ch_config(struct h4isp_cam *cam)
+ {
+ 	struct h4isp *isp = cam->isp;
+ 	const struct h4isp_size *s = cam->size;
+-	u32 p[CMD_WORDS] = { }, sw, sh;
++	u32 p[CMD_WORDS] = { }, sw, sh, cw, ch;
+ 	int ret;
+ 
+ 	if (!isp->nmodes[cam->ch] || s->mode >= isp->nmodes[cam->ch]) {
+@@ -1655,10 +1690,40 @@ static int h4isp_ch_config(struct h4isp_cam *cam)
+ 		return ret;
+ 	memset(p, 0, sizeof(p));
+ 	p[2] = cam->ch;
+-	p[3] = (sw - s->width) / 2;
+-	p[4] = (sh - s->height) / 2;
+-	p[5] = s->width;
+-	p[6] = s->height;
++	cw = s->width;
++	ch = s->height;
++
++	/* P107: preserve field of view using the ISP output scaler. */
++	if (of_machine_is_compatible("apple,p107ap") &&
++	    (isp->sensor_id[cam->ch] == 0x5690 ||
++	     isp->sensor_id[cam->ch] == 0x9760)) {
++		cw = sw;
++		ch = sh;
++
++		if ((u64)sw * s->height > (u64)sh * s->width)
++			cw = (u32)div_u64((u64)sh * s->width,
++					 s->height) & ~1u;
++		else
++			ch = (u32)div_u64((u64)sw * s->height,
++					 s->width) & ~1u;
++
++		if (cw < s->width || ch < s->height)
++			return -EINVAL;
++	}
++
++	if (of_machine_is_compatible("apple,p107ap"))
++		dev_info(isp->dev,
++			 "P107 camera %u sensor=%#x modules=%u/%u mode=%u source=%ux%u crop=%ux%u output=%ux%u\n",
++			 cam->ch, isp->sensor_id[cam->ch],
++			 isp->module[cam->ch][0],
++			 isp->module[cam->ch][1],
++			 s->mode, sw, sh, cw, ch,
++			 s->width, s->height);
++
++	p[3] = (sw - cw) / 2;
++	p[4] = (sh - ch) / 2;
++	p[5] = cw;
++	p[6] = ch;
+ 	ret = h4isp_cmd(isp, CMD_CH_CROP_SET, p, 0x1c, 1000);
+ 	if (ret)
+ 		return ret;
+@@ -1735,8 +1800,15 @@ static int h4isp_queue_setup(struct vb2_queue *q, unsigned int *nbufs, unsigned
+ 		return *nplanes != 1 || sizes[0] < cam->fmt.sizeimage ? -EINVAL : 0;
+ 	*nplanes = 1;
+ 	sizes[0] = cam->fmt.sizeimage;
+-	if (!vb2_get_num_buffers(q))
+-		*nbufs = min_t(unsigned int, *nbufs, H4ISP_BUFS);
++	if (!vb2_get_num_buffers(q)) {
++		unsigned int limit = H4ISP_BUFS;
++
++		if (of_machine_is_compatible("apple,p107ap") &&
++		    cam->fmt.sizeimage >= 8 * 1024 * 1024)
++			limit = 3;
++
++		*nbufs = min_t(unsigned int, *nbufs, limit);
++	}
+ 	return 0;
+ }
+ 
+@@ -2157,6 +2229,9 @@ static int h4isp_cam_register(struct h4isp *isp, unsigned int ch)
+ 	cam->isp = isp;
+ 	cam->ch = ch;
+ 	cam->desc = (ch == 0 && isp->sensor_type == 8) ? &h4isp_rear_5mp_desc : &h4isp_cam_descs[ch];
++	if (of_machine_is_compatible("apple,p107ap") &&
++	    isp->sensor_type == 0x0b)
++		cam->desc = &h4isp_p107_descs[ch];
+ 	if (isp->variant->modes_from_fw) {
+ 		/* nothing offered until the firmware's modes are read */
+ 		cam->sizes = cam->fw_sizes;
