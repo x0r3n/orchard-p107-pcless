@@ -9,6 +9,7 @@ from pathlib import Path
 import struct
 import subprocess
 import sys
+sys.dont_write_bytecode = True
 import zipfile
 
 HOME = Path.home()
