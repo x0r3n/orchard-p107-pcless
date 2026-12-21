@@ -1,0 +1,8 @@
+[000.0] [orchard] Run log, 2026-12-21 02:41:06, orchard 0.4.38 (aa1c3e87a915), macos aarch64
+[000.0] [setup] CPU: Apple M1 (aarch64)
+[000.0] [setup] System: macOS 27.0
+[000.0] [shown] Orchard
+[001.8] [shown]   One device is connected (at 0x1113000): this run works on it alone.
+[002.0] [shown] ✓ The device waits in m1n1's proxy (where an earlier start ended)
+[002.0] [orchard] 01:41:08.425 launcher: entry omarchy-a-52e9c6a6-6.12.0-orchard-apple-armv7 ok
+[003.2] [shown] ✓ Starting Omarchy A  it continues on your device
