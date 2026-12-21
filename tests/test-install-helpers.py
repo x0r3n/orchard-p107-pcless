@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Offline synthetic and fail-closed tests. No network or iPad access."""
 import copy
+import hashlib
+import runpy
 import json
 import os
 from pathlib import Path
@@ -101,6 +103,24 @@ class Helpers(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("SHA-256 mismatch", result.stderr)
             self.assertFalse(self.marker.exists())
+
+    def test_published_m1n1_checksums_and_source_key(self):
+        module = runpy.run_path(str(SCRIPTS / "fetch-p107-m1n1.py"))
+        select = module["select_checksum"]
+        keys = {"schema": 1, "shared": {"m1n1": {"key": module["SOURCE_KEY"], "files": [module["ASSET"]]}}}
+        raw = json.dumps(keys).encode()
+        digest = hashlib.sha256(raw).hexdigest()
+        sums = f"{digest}  component-keys.json\n{'a' * 64}  m1n1-armv7.macho\n".encode()
+        self.assertEqual(select(sums, raw), "a" * 64)
+        with self.assertRaises(ValueError):
+            select(sums, raw + b" ")
+        with self.assertRaises(ValueError):
+            select(sums + b"b" * 64 + b"  m1n1-armv7.macho\n", raw)
+        keys["shared"]["m1n1"]["key"] = "wrong"
+        raw = json.dumps(keys).encode()
+        digest = hashlib.sha256(raw).hexdigest()
+        with self.assertRaises(ValueError):
+            select(f"{digest}  component-keys.json\n{'a' * 64}  m1n1-armv7.macho\n".encode(), raw)
 
     def test_setup_refuses_non_macos(self):
         self.stub("uname", "#!/bin/sh\necho Linux\n")
