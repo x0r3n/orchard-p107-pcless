@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (where applicable) 2026 x0r3n
 import hashlib, os, plistlib, re, struct, zlib
 from pathlib import Path
 b = Path(os.environ['B']); w = Path(os.environ['WORK']); stubs = Path(os.environ['STUBS'])
