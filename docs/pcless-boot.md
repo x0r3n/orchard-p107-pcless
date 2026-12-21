@@ -14,7 +14,7 @@ The P105 PC-less iBEC patch layout in Cascadia was checked against the P107 bina
 
 Orchard's ARMv7 m1n1 Mach-O payload was extended through its `__LAST` configuration area to contain `autoboot=1`. The modified payload passed the Cascadia Unicorn loader tests. The local IMG3 files for device tree, ramdisk and kernelcache were built from the owner's firmware inputs; m1n1 was the kernelcache payload. The patched iBEC loads these files from the iOS System volume. m1n1 then selects the existing BLS entry on the FAT NAND boot partition.
 
-The exact original interactive scripts were not recovered. A [reconstructed host-only build and validation pipeline](reproduce-p107-boot.md) is available, pending a rebuild with the original inputs and five historical SHA-256 comparisons. Do not treat the P105 board mapping alone as a complete P107 port.
+The exact original interactive scripts were not recovered. A [reconstructed host-only build and validation pipeline](reproduce-p107-boot.md) is available, verified by the owner on the original Mac against all five historical SHA-256 values and the Unicorn loader test. See the [validation record](../logs/boot-reproduction-validation.md). Do not treat the P105 board mapping alone as a complete P107 port.
 
 ## Launcher input layout
 
