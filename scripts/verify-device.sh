@@ -12,8 +12,8 @@ check() {
 model=$(tr -d '\000' < /proc/device-tree/model 2>/dev/null || true)
 echo "Model: $model"
 echo "Kernel: $(uname -r)"
-check "P107 device" test "$model" = "Apple iPad mini (iPad2,7)"
-check "ARMv7" test "$(uname -m)" = armv7l
+[ "$model" = "Apple iPad mini (iPad2,7)" ] && [ "$(uname -m)" = armv7l ] || { echo "FAIL wrong device or architecture" >&2; exit 1; }
+echo "PASS P107 device and ARMv7 architecture"
 check "NAND root" test "$(findmnt -rn -o SOURCE,FSTYPE /)" = "/dev/applesftl0p3 ext4"
 opts=$(findmnt -rn -o OPTIONS /)
 case ",$opts," in *,rw,*) echo "PASS writable root";; *) echo "FAIL root not rw"; bad=$((bad+1));; esac
