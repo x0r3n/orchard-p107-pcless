@@ -1,0 +1,27 @@
+Architecture:                         armv7l
+Byte Order:                           Little Endian
+CPU(s):                               2
+On-line CPU(s) list:                  0,1
+Vendor ID:                            0x41
+Model name:                           ARMv7 Processor rev 8 (v7l)
+Model:                                8
+Thread(s) per core:                   1
+Core(s) per socket:                   2
+Socket(s):                            1
+Stepping:                             0x2
+BogoMIPS:                             48.00
+Flags:                                half thumb fastmult vfp edsp thumbee neon vfpv3 tls vfpd32
+Vulnerability Gather data sampling:   Not affected
+Vulnerability Itlb multihit:          Not affected
+Vulnerability L1tf:                   Not affected
+Vulnerability Mds:                    Not affected
+Vulnerability Meltdown:               Not affected
+Vulnerability Mmio stale data:        Not affected
+Vulnerability Reg file data sampling: Not affected
+Vulnerability Retbleed:               Not affected
+Vulnerability Spec rstack overflow:   Not affected
+Vulnerability Spec store bypass:      Not affected
+Vulnerability Spectre v1:             Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:             Mitigation; Branch predictor hardening
+Vulnerability Srbds:                  Not affected
+Vulnerability Tsx async abort:        Not affected
