@@ -67,7 +67,8 @@ The installation and development host was an Apple Silicon Mac.
 | GPU initialization | PASS | Both SGX543MP2 cores initialized |
 | Wayland desktop | PASS | Labwc / GLES2 |
 | Touchscreen | PASS | Functional graphical desktop interaction |
-| Wi-Fi | PASS | WPA2 connection, DHCP and network access |
+| Wi-Fi | PASS | WPA2, DHCP and network access; resume requires a local workaround |
+| Suspend/resume (s2idle) | PASS with workaround | Owner reports three successful cycles after applying the Wi-Fi rule |
 | USB networking | PASS | SSH access through USB Ethernet |
 | Internal NAND read | PASS | Linux root filesystem mounted |
 | Internal NAND write | PASS | Installation and persistent operation |
@@ -87,7 +88,7 @@ The following features have not been independently validated and should remain m
 - Cellular modem, mobile data and GPS
 - Accelerometer, gyroscope and automatic rotation
 - Charging control and power-management behavior
-- Suspend and resume
+- Comprehensive suspend/resume and long-duration power-management testing
 - USB host functionality
 - Full OpenGL ES conformance and sustained GPU performance
 
@@ -300,6 +301,7 @@ It is currently an experimental local implementation. The privileged helper has 
 - The temporary RAM-based environment exhibited a WPA2 issue with wpa_supplicant 2.11. A local workaround was used for that environment. The installed Omarchy A system connected successfully using NetworkManager without requiring that workaround.
 - The orchard-edge package database was missing, and omarchy-channel-edge.service reported a failure. This did not prevent successful desktop operation.
 - GPU firmware initialization occurs later than the initial kernel probe.
+- BCM4334 Wi-Fi disappears after s2idle resume because the re-enumerated device is unauthorized. A targeted udev rule restores Wi-Fi; the owner reports three consecutive successful suspend/resume cycles. See [Wi-Fi resume diagnostics and workaround](wifi-suspend-resume.md). Root cause and cold-reboot behavior remain unverified.
 - A full GPU performance or conformance benchmark was not performed.
 - Cellular modem functionality has not been tested.
 
