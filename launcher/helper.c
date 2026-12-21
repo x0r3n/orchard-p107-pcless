@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Copyright (where applicable) 2026 x0r3n */
 #include <CommonCrypto/CommonDigest.h>
 #include <sys/stat.h>
 #include <sys/sysctl.h>
