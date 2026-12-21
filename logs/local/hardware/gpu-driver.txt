@@ -1,0 +1,19 @@
+[    0.361676] simple-framebuffer 9f6fc000.framebuffer: [drm] preferring "memory-region" over "reg" property
+[    0.362171] [drm] Initialized simpledrm 1.0.0 for 9f6fc000.framebuffer on minor 0
+[    0.366192] simple-framebuffer 9f6fc000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.370760] apple-sgx 35100000.gpu: SGX543MP2 rev 1.2.2, 2 core(s) up, clocks on
+[    0.371780] apple-sgx 35100000.gpu: [drm] screen: 768x1024 at 0x9f6fc000, through the 2D engine or the display's layer base
+[    0.372450] [drm] Initialized apple_sgx 0.1.0 for 35100000.gpu on minor 1
+[    0.372473] apple-sgx 35100000.gpu: [drm] render node: buffers at GPU 0x80800000-0xf0000000, code base 0x9a000000
+[    0.372771] apple-sgx 35100000.gpu: Direct firmware load for apple/sgx543.fw failed with error -2
+[    0.372788] apple-sgx 35100000.gpu: no apple/sgx543.fw (from the IPSW's kernelcache): -2
+[    0.372811] apple-sgx 35100000.gpu: microkernel did not start: -2
+[   22.646902] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[   41.356367] apple-sgx 35100000.gpu: mapped GPU 0x00001000-0x00002000 (1 pages)
+[   41.356625] apple-sgx 35100000.gpu: 2D engine: framebuffer 768x1024, 768 px lines, at GPU 0x90000000
+[   41.357001] apple-sgx 35100000.gpu: starting the microkernel: code at GPU 0x80000000, page directory 0x9b040000
+[   41.357167] apple-sgx 35100000.gpu: microkernel is up: host[0] 0x00000001
+[   42.580067] apple-sgx 35100000.gpu: [drm] the kernel's parameter buffer: 0x89000000, 8516 KiB
+[  727.099388] apple-sgx 35100000.gpu: command POWER (cc 0x0, data 0x0 0x2): taken after 7 us, CCB write 37 read 37, core0 EVENT_STATUS 0x24142e00
+[  727.099414] apple-sgx 35100000.gpu: power status 0x00000004: idle
+[  727.103663] apple-sgx 35100000.gpu: command POWER (cc 0x0, data 0x0 0x3): taken after 7 us, CCB write 38 read 38, core0 EVENT_STATUS 0x24142e00
