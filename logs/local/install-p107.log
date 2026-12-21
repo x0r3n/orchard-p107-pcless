@@ -1,0 +1,60 @@
+[000.0] [orchard] Run log, 2026-12-21 00:48:21, orchard 0.4.38 (aa1c3e87a915), macos aarch64
+[000.0] [setup] CPU: Apple M1 (aarch64)
+[000.0] [setup] System: macOS 27.0
+[000.5] [orchard] board data: https://github.com/OrchardLinux/orchard/releases/download/dev-20261220.1207/board-data.tar.gz
+[002.7] [orchard] orchard: dev from https://github.com/OrchardLinux/orchard/releases/download/dev-20261220.1207/
+[002.7] [orchard] board data: https://github.com/OrchardLinux/orchard/releases/download/dev-20261220.1207/board-data.tar.gz
+[002.7] [shown] Orchard Installer · Omarchy A 0.6.2
+[002.7] [shown]   Install tools published with Orchard dev-20261220.1207
+[002.9] [shown] ✓ iPad mini 1 (Global) in pwned DFU mode
+[002.9] [shown] Create your account  Your iPad is getting ready in the meantime.
+[002.9] [shown] ! If your Mac asks to allow an accessory, click Allow.
+[002.9] [shown]   Username           tablet
+[003.1] [orchard] timing: download root.map.json: 0.0 MB in 0.4 s (0.0 MB/s)
+[004.2] [orchard] orchard: dev from https://github.com/OrchardLinux/orchard/releases/download/dev-20261220.1207/
+[004.2] [orchard] 23:48:25.773 ibss: m1n1 for p107: Orchard's published build
+[004.2] [orchard] 23:48:25.774 ibss: Preparing m1n1
+[004.4] [orchard] 23:48:25.649 ibss: Preparing the patched iBoot
+[004.6] [orchard] 23:48:26.206 ibss: Sending the patched iBEC to the iBSS (kDFU)
+[006.0] [orchard] 23:48:27.567 ibss: Waiting for the patched iBEC
+[008.4] [shown]   Password           (hidden)
+[008.7] [orchard] 23:48:30.239 ibss: Sending the device tree
+[008.7] [orchard] 23:48:30.243 ibss: Sending m1n1
+[009.1] [orchard] 23:48:30.649 ibss: Starting m1n1
+[010.9] [shown]   Repeat password    (hidden)
+[014.8] [shown]   Lock screen PIN    (hidden)
+[016.1] [shown]   Repeat PIN         (hidden)
+[016.1] [shown] ! The PIN needs exactly 6 digits. Once more:
+[019.9] [shown]   Lock screen PIN    (hidden)
+[023.0] [shown]   Repeat PIN         (hidden)
+[023.1] [shown] ! The PINs don't match. Once more:
+[024.5] [orchard] install: into the disk file $HOME/orchard-disks/omarchy-p107.img
+[026.3] [orchard] 23:48:47.875 install: disk 16.0 GB (gpt), partitions [], free [16.0 GB], outside iPadOS 16.0 GB
+[029.2] [shown]   Lock screen PIN    (hidden)
+[032.1] [shown]   Repeat PIN         (hidden)
+[032.2] [shown]   Installing into $HOME/orchard-disks/omarchy-p107.img
+[043.8] [orchard] timing: download root.blocks.zst: 1173.7 MB in 40.7 s (28.9 MB/s)
+[044.4] [shown] Installing Omarchy A  Keep your iPad connected.
+[046.9] [orchard] 23:49:08.478 timing: put platform layer: 18.5 MB in 2.8 s (6.7 MB/s)
+[047.0] [orchard] 23:49:08.554 timing: put firmware: 0.4 MB in 0.0 s (12.7 MB/s)
+[048.8] [orchard] 23:49:10.365 timing: put kernel package: 18.5 MB in 1.8 s (10.2 MB/s)
+[048.9] [orchard] 23:49:10.365 timing: install pressed
+[048.9] [orchard] 23:49:10.489 install: Omarchy A 0.6.2 with kernel package linux-orchard-dev-apple-armv7 20261220.1207-1
+[049.0] [orchard] 23:49:10.613 timing: plan written in 0.1 s; partitions {"root":"/dev/nbd0p2","boot":"/dev/nbd0p1"}
+[049.0] [orchard] 23:49:10.618 timing: stream starts
+[311.0] [orchard] 23:53:32.582 timing: finishing step filesystem
+[311.0] [orchard] 23:53:32.582 timing: stream root image (verified on the device): 965.1 MB in 262.0 s (3.7 MB/s)
+[311.0] [orchard] 23:53:32.583 timing: device write: 262.0 s in all, reading 0.0 s, writing 258.2 s, flushing 2.4 s; 0.0 MB compared, 0.0 MB skipped, 3509.6 MB written
+[311.9] [orchard] 23:53:33.427 timing: finishing step firmware
+[314.0] [orchard] 23:53:35.596 timing: finishing step account
+[315.4] [orchard] 23:53:36.928 timing: finishing step kernel
+[335.7] [orchard] 23:53:57.228 timing: finishing step entry
+[337.6] [orchard] 23:53:59.152 timing: finishing step sync
+[337.9] [orchard] 23:53:59.465 timing: done
+[337.9] [orchard] disk: serve the disk: unknown (error 0xe00002ed) (trying again)
+[338.1] [orchard] install: after done, the device left: info: the device disconnected
+[338.4] [shown] ████████████████████████████████  100%  Written and checked
+[338.4] [shown] ✓ Omarchy A is installed in the disk file
+[338.4] [shown]   $HOME/orchard-disks/omarchy-p107.img
+[338.4] [shown]   Installed in 293.9s
+[338.4] [shown]   Your iPad restarts into iPadOS; nothing on it was changed.
