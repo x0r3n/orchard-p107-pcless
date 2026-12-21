@@ -1,0 +1,24 @@
+NAME               SIZE FSTYPE MOUNTPOINTS
+nbd0                 0B        
+nbd1                 0B        
+nbd2                 0B        
+nbd3                 0B        
+nbd4                 0B        
+nbd5                 0B        
+nbd6                 0B        
+nbd7                 0B        
+applesftl0        14.9G        
+├─applesftl0p2       3G        
+├─applesftl0p3     9.1G        /
+└─applesftl0p4     512M        
+zram0              948M swap   [SWAP]
+applesftl0lwvm    14.9G        
+└─applesftl0lwvm1  2.1G        
+nbd8                 0B        
+nbd9                 0B        
+nbd10                0B        
+nbd11                0B        
+nbd12                0B        
+nbd13                0B        
+nbd14                0B        
+nbd15                0B        
