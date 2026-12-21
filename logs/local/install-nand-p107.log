@@ -1,0 +1,58 @@
+[000.0] [orchard] Run log, 2026-12-21 01:33:04, orchard 0.4.38 (aa1c3e87a915), macos aarch64
+[000.0] [setup] CPU: Apple M1 (aarch64)
+[000.0] [setup] System: macOS 27.0
+[000.8] [orchard] board data: https://github.com/OrchardLinux/orchard/releases/download/dev-20261220.1207/board-data.tar.gz
+[003.5] [orchard] orchard: dev from https://github.com/OrchardLinux/orchard/releases/download/dev-20261220.1207/
+[003.5] [orchard] board data: https://github.com/OrchardLinux/orchard/releases/download/dev-20261220.1207/board-data.tar.gz
+[003.5] [shown] Orchard Installer · Omarchy A 0.6.2
+[003.5] [shown]   Install tools published with Orchard dev-20261220.1207
+[003.7] [shown] ✓ iPad mini 1 (Global) in pwned DFU mode
+[003.7] [shown] Create your account  Your iPad is getting ready in the meantime.
+[003.7] [shown] ! If your Mac asks to allow an accessory, click Allow.
+[003.7] [shown]   Username           tablet
+[004.5] [orchard] orchard: dev from https://github.com/OrchardLinux/orchard/releases/download/dev-20261220.1207/
+[004.6] [orchard] 00:33:08.730 ibss: m1n1 for p107: Orchard's published build
+[004.6] [orchard] 00:33:08.731 ibss: Preparing m1n1
+[004.8] [orchard] 00:33:08.890 ibss: Preparing the patched iBoot
+[005.0] [orchard] 00:33:09.140 ibss: Sending the patched iBEC to the iBSS (kDFU)
+[006.4] [orchard] 00:33:10.505 ibss: Waiting for the patched iBEC
+[009.1] [orchard] 00:33:13.257 ibss: Sending the device tree
+[009.1] [orchard] 00:33:13.260 ibss: Sending m1n1
+[009.6] [orchard] 00:33:13.714 ibss: Starting m1n1
+[017.9] [shown]   Password           (hidden)
+[019.9] [shown]   Repeat password    (hidden)
+[022.5] [shown]   Lock screen PIN    (hidden)
+[024.4] [shown]   Repeat PIN         (hidden)
+[025.4] [orchard] 00:33:29.483 install: disk 16.0 GB (lwvm), partitions [2 "Data" iPadOS 3.2 GB, 3 "Linux" ours 10.4 GB, 1 "System" iPadOS 2.3 GB], free [], outside iPadOS 10.5 GB
+[025.5] [shown] Before installing
+[025.5] [shown]   Installing erases these partitions. iPadOS and its data stay as they are.
+[025.5] [shown]   ✕ Linux           unknown     10 GB
+[029.3] [shown]   I have a backup and approve these changes. Type yes: yes
+[029.3] [shown] Installing Omarchy A  Keep your iPad connected.
+[030.7] [orchard] 00:33:34.810 timing: put platform layer: 18.5 MB in 1.4 s (13.7 MB/s)
+[030.8] [orchard] 00:33:34.872 timing: put firmware: 0.4 MB in 0.0 s (13.2 MB/s)
+[032.3] [orchard] 00:33:36.366 timing: put kernel package: 18.5 MB in 1.5 s (12.4 MB/s)
+[032.3] [orchard] 00:33:36.366 timing: install pressed
+[032.3] [orchard] 00:33:36.405 install: Omarchy A 0.6.2 with kernel package linux-orchard-dev-apple-armv7 20261220.1207-1
+[040.9] [orchard] 00:33:45.053 timing: plan written in 8.6 s; partitions {"root":"/dev/applesftl0p3","boot":"/dev/applesftl0p4"}
+[040.9] [orchard] 00:33:45.062 timing: stream starts
+[2569.1] [orchard] 01:15:53.269 timing: finishing step filesystem
+[2569.1] [orchard] 01:15:53.269 timing: stream root image (verified on the device): 965.1 MB in 2528.2 s (0.4 MB/s)
+[2569.1] [orchard] 01:15:53.270 timing: device write: 2528.3 s in all, reading 0.0 s, writing 2526.9 s, flushing 0.0 s; 0.0 MB compared, 0.0 MB skipped, 3509.6 MB written
+[2570.6] [orchard] 01:15:54.728 timing: finishing step firmware
+[2573.0] [orchard] 01:15:57.170 timing: finishing step account
+[2574.6] [orchard] 01:15:58.705 timing: finishing step kernel
+[2670.2] [orchard] 01:17:34.346 timing: finishing step entry
+[2672.5] [orchard] 01:17:36.641 timing: finishing step sync
+[2672.9] [orchard] 01:17:37.021 timing: done
+[2673.2] [shown] ████████████████████████████████  100%  Written and checked
+[2673.2] [shown] ✓ Omarchy A is starting
+[2673.2] [shown]   Installed in 2643.9s
+[2673.2] [shown] Starting it again later
+[2673.2] [shown]   After a restart your iPad starts iPadOS as usual. To start Omarchy A,
+[2673.2] [shown]   run orchard launch and put your iPad in DFU mode.
+[2673.2] [shown] Signing in from this computer
+[2673.2] [shown]   ssh ipad
+[2673.2] [shown] ! If your Mac asks to allow an accessory, click Allow.
+[2673.8] [orchard] install: after done, the device left: info: the device disconnected
+[2853.0] [orchard] ready: the system didn't say it is ready within 180 s
