@@ -193,10 +193,19 @@ def main():
     # A failed run leaves an isolated candidate directory, not deployed files.
     (a.out/"iBEC.input.raw").write_bytes(ibec)
     intermediate = a.out/"iBEC.patched.raw"
-    subprocess.run([str(a.patcher),str(a.out/"iBEC.input.raw"),str(intermediate),
-                    "--rsa","--debug","-b","cs_enforcement_disable=1 debug=0x14"],check=True)
+    # The tested Legacy iOS Kit patcher may return 1 even after writing
+    # its output. Treat that as a candidate, never as proof of success.
+    result = subprocess.run([str(a.patcher),str(a.out/"iBEC.input.raw"),str(intermediate),
+                             "--rsa","--debug","-b","cs_enforcement_disable=1 debug=0x14"],
+                            check=False)
+    require(result.returncode in (0, 1), f"iBoot32Patcher failed: exit {result.returncode}")
+    require(intermediate.is_file(), f"iBoot32Patcher produced no output (exit {result.returncode})")
     patched = intermediate.read_bytes()
-    require(len(patched)==282624 and patch.board_of(patched)=="p107","Unexpected patched iBEC")
+    require(len(patched)==len(ibec)==282624 and patched!=ibec and
+            patch.board_of(patched)=="p107","Unexpected or unchanged patched iBEC")
+    if result.returncode == 1:
+        print("iBoot32Patcher returned 1 after producing a candidate; "
+              "upstream patch-site checks and final golden SHA-256 checks are mandatory.")
     for label,stay,stop in [("pcless",False,None),("stay",True,None)] + [
             ("stop-"+s,False,s) for s in ("mount","devicetree","ramdisk","kernelcache")]:
         image = bytearray(patched)
@@ -214,7 +223,7 @@ def main():
               for name,wanted in EXPECTED.items()}
     manifest={"status":"HASH_MATCH" if all(c["match"] for c in checks.values()) else "HASH_MISMATCH",
               "cascadia":rev,"ipsw_sha256":IPSW_SHA,"m1n1_input_sha256":file_sha(a.m1n1),
-              "patcher_sha256":file_sha(a.patcher),"checks":checks,
+              "patcher_sha256":file_sha(a.patcher),"patcher_exit_code":result.returncode,"checks":checks,
               "outputs":{name:sha(data) for name,data in outputs.items()}}
     (a.out/"build-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     for name,c in checks.items():
