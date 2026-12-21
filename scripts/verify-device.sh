@@ -14,11 +14,11 @@ echo "Model: $model"
 echo "Kernel: $(uname -r)"
 check "P107 device" test "$model" = "Apple iPad mini (iPad2,7)"
 check "ARMv7" test "$(uname -m)" = armv7l
-check "NAND root" test "$(findmnt -n -o SOURCE,FSTYPE /)" = "/dev/applesftl0p3 ext4"
-opts=$(findmnt -n -o OPTIONS /)
+check "NAND root" test "$(findmnt -rn -o SOURCE,FSTYPE /)" = "/dev/applesftl0p3 ext4"
+opts=$(findmnt -rn -o OPTIONS /)
 case ",$opts," in *,rw,*) echo "PASS writable root";; *) echo "FAIL root not rw"; bad=$((bad+1));; esac
 ls /boot >/dev/null || true
-check "NAND FAT boot" test "$(findmnt -n -o SOURCE,FSTYPE -T /boot | tail -n 1)" = "/dev/applesftl0p4 vfat"
+check "NAND FAT boot" test "$(findmnt -rn -o SOURCE,FSTYPE -T /boot | tail -n 1)" = "/dev/applesftl0p4 vfat"
 check "BLS entry" sh -c 'for f in /boot/loader/entries/*.conf; do [ -f "$f" ] && exit 0; done; exit 1'
 echo "Online CPUs: $(cat /sys/devices/system/cpu/online)"
 lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS
