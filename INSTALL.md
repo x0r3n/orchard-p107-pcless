@@ -137,7 +137,7 @@ Require five historical SHA-256 matches and the Unicorn loader PASS, then all si
 
 Reboot into iOS and activate jailbreak. Confirm root SSH, the two Linux partition nodes, and enough free space on iOS System and Data. If the device already has /kernelcache, /ramdisk, /devicetree or the orchard-pcless boot directory, do not overwrite them. The original fresh device did not have these root-level paths. In particular do not replace the real iOS kernelcache under /System/Library/Caches.
 
-With the verified USB SSH forward on port 2222, review [the new deployment helper](scripts/deploy-p107-boot.sh). It checks all six hashes, identity and destination absence, stages over legacy SCP, hashes each staged file by SSH read-back, requests explicit confirmation and reads final files back. It deliberately refuses existing destinations. It is not a transactional installer and has **not** been run on physical iOS hardware. Use the existing manual steps in [PC-less notes](docs/pcless-boot.md) if it fails; do not blindly rerun on a partial installation.
+With the verified USB SSH forward on port 2222, review [the new deployment helper](scripts/deploy-p107-boot.sh). It checks all six hashes, identity and destination absence, requests explicit confirmation, stages over legacy SCP, and hashes both staged and final files by SSH read-back. It deliberately refuses existing destinations. It is not a transactional installer and has **not** been run on physical iOS hardware. Use the existing manual steps in [PC-less notes](docs/pcless-boot.md) if it fails; do not blindly rerun on a partial installation.
 
 ```sh
 bash scripts/deploy-p107-boot.sh --apply "$OUT" "$KLOADER"
